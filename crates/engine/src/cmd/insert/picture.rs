@@ -81,13 +81,13 @@ pub fn content_type(name: &str, bytes: &[u8]) -> &'static str {
 
 /// The audio MIME for a container whose bytes are audio-only, so the PPTX writer stores it as
 /// sound rather than a movie. Video-bearing containers keep their `video/*` type. Matroska audio
-/// uses `audio/webm`, the same type `content_type` gives `.mka` and `.weba`.
+/// keeps its container in the type: `audio/x-matroska`, not `audio/webm`.
 fn audio_content_type(ct: &'static str) -> &'static str {
     match ct {
         "video/x-ms-wmv" => "audio/x-ms-wma",
         "video/mp4" => "audio/mp4",
         "video/webm" => "audio/webm",
-        "video/x-matroska" => "audio/webm",
+        "video/x-matroska" => "audio/x-matroska",
         "video/ogg" => "audio/ogg",
         "video/quicktime" => "audio/mp4",
         _ => ct,
@@ -280,7 +280,7 @@ mod tests {
             ("video/x-ms-wmv", "audio/x-ms-wma"),
             ("video/mp4", "audio/mp4"),
             ("video/webm", "audio/webm"),
-            ("video/x-matroska", "audio/webm"),
+            ("video/x-matroska", "audio/x-matroska"),
             ("video/ogg", "audio/ogg"),
             ("video/quicktime", "audio/mp4"),
         ] {
